@@ -1,0 +1,470 @@
+# Cupertino Flat — a Home Assistant theme in Apple's flat, grouped style
+# (iOS Settings, Apple Home): solid cards on a grey page, Apple system colours,
+# the system font, and HA's own controls in Apple colours.
+# Controls (switches, toggles, sliders, fields) keep HA's own shapes and sizes;
+# only their colours change. Optional UIX rules (UI eXtension, card-mod's
+# successor) only repaint (colours), plus one small nudge: the room title
+# chevron sits 11px after the text, as in Apple Home. Nothing they change moves
+# the layout, so a late UIX render never makes the page jump.
+# Install: save as /config/themes/cupertino_flat.yaml, then reload themes.
+Cupertino Flat:
+  # --- Typography: each device's own system font ---
+  ha-font-family-body: '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  ha-font-family-heading: '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  primary-font-family: '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+  paper-font-common-base_-_font-family: '-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+
+  # --- Badges (Apple Home: 43pt pills, 13pt text, ~19pt glyphs) ---
+  ha-badge-size: 43px
+  ha-badge-icon-size: 22px
+  ha-badge-font-size: 13px
+  ha-font-size-xs: 11px
+
+  # --- Flat content: no blur, no outline, no shadow ---
+  ha-card-backdrop-filter: none
+  ha-card-border-width: 0px
+  ha-card-box-shadow: none
+  ha-card-border-radius: 22px
+
+  # --- Glass only on the floating top bar ---
+  app-header-backdrop-filter: blur(20px) saturate(180%)
+
+  # --- Tiles (Apple Home: 15pt name semibold, 15pt state regular, 18pt between baselines) ---
+  ha-tile-info-primary-font-size: 15px
+  ha-tile-info-primary-font-weight: 600
+  ha-tile-info-primary-letter-spacing: -0.2px
+  ha-tile-info-primary-line-height: 18px
+  ha-tile-info-secondary-font-size: 15px
+  ha-tile-info-secondary-letter-spacing: -0.2px
+  ha-tile-info-secondary-line-height: 18px
+  ha-tile-info-secondary-color: var(--secondary-text-color)
+
+  # --- Room titles (Apple Home: 20pt semibold, Title 3) ---
+  ha-heading-card-title-font-size: 20px
+  ha-heading-card-title-font-weight: 600
+  # Readings on the right of a room title: 15px regular grey, like tile states.
+  ha-heading-badge-font-size: 15px
+
+  # --- Card titles and list rows (entities cards, e.g. on Overview) ---
+  # Card titles at the room titles' 20px (HA: 24px, ha-font-size-2xl). Applies
+  # to every card with a classic header. The weight stays HA's regular: it comes
+  # from the global ha-font-weight-normal token.
+  ha-card-header-font-size: 20px
+  # Rows 4px apart (HA: 8px), a denser list closer to iOS. The only spacing an
+  # entities card exposes: row padding, the icon-to-text gap and field heights
+  # are hard-coded, and the card's padding uses the global ha-space tokens.
+  entities-card-row-gap: 4px
+
+  # --- Spacing (Apple Home: 16pt gutter, 10pt between tiles, 62pt tiles) ---
+  ha-section-grid-row-height: 62px
+  # Between rooms: Apple Home leaves ~45px from a room's last tile to the next
+  # title's capitals. HA's default 24px gives 34px, so +11. (Also sets the space
+  # above the header badges.)
+  ha-view-sections-row-gap: 35px
+  ha-section-grid-row-gap: 10px
+  ha-section-grid-column-gap: 10px
+  ha-view-sections-narrow-column-gap: 16px
+  ha-dialog-border-radius: 28px
+
+  # --- Switches (HA's own, everywhere: entity rows, card headers, popups, Settings) ---
+  # HA's shape and size; iOS 26 colours: track green when on and grey when off,
+  # white thumb, no shadow. The border takes the fill colour so it disappears.
+  ha-switch-thumb-box-shadow: none
+  ha-switch-background-color: var(--cupertino-switch-off-color)
+  ha-switch-background-color-hover: var(--cupertino-switch-off-color)
+  ha-switch-border-color: var(--cupertino-switch-off-color)
+  ha-switch-checked-background-color: var(--cupertino-switch-on-color)
+  ha-switch-checked-background-color-hover: var(--cupertino-switch-on-color)
+  ha-switch-checked-border-color: var(--cupertino-switch-on-color)
+  ha-switch-checked-border-color-hover: var(--cupertino-switch-on-color)
+  ha-switch-thumb-background-color: '#FFFFFF'
+  ha-switch-thumb-background-color-hover: '#FFFFFF'
+  ha-switch-thumb-border-color: '#FFFFFF'
+  ha-switch-thumb-border-color-hover: '#FFFFFF'
+  ha-switch-checked-thumb-background-color: '#FFFFFF'
+  ha-switch-checked-thumb-background-color-hover: '#FFFFFF'
+  ha-switch-checked-thumb-border-color: '#FFFFFF'
+  ha-switch-checked-thumb-border-color-hover: '#FFFFFF'
+
+  # --- Fields (text inputs, durations, selects): HA's Material fields, quieter ---
+  # The fill is HA's ha-color-form-background (neutral-95, systemGray6 here).
+  # HA draws every field's idle underline in ha-color-border-neutral-loud
+  # (frontend: ha-input, ha-base-time-input, ha-picker-field, ha-textarea).
+  # It stays, as a light hairline in tertiary grey (light #AEAEB2, dark #636366;
+  # HA: #636366 light, #C7C7CC dark). Without it the fields' 4px-top,
+  # square-bottom corners looked unfinished, and both radius tokens are shared
+  # by dozens of components, so the corners can't change on their own.
+  # Focus still shows HA's 2px primary line.
+  ha-color-border-neutral-loud: var(--disabled-text-color)
+  # The same token colours a few other things, which keep a stronger grey:
+  # Web Awesome's loud neutral border, checkbox and radio hover borders, and the
+  # automation trace graph's connectors.
+  wa-color-neutral-border-loud: var(--secondary-text-color)
+  ha-checkbox-border-color-hover: var(--secondary-text-color)
+  ha-radio-option-border-color-hover: var(--secondary-text-color)
+  connector-color: var(--secondary-text-color)
+
+  # --- Neutral icons in systemGray (#8E8E93, the same in both modes) ---
+  # Entity icons in list rows: state-icon-color (HA: #44739E blue-grey).
+  state-icon-color: var(--ha-color-neutral-50)
+  # Off tiles: HA's state-inactive-color points at grey-color (HA: #9E9E9E),
+  # which also covers tiles set to color: grey (idle appliances).
+  grey-color: var(--ha-color-neutral-50)
+  # state-icon-color is also HA's colour for active tiles whose domain has no
+  # state colour of its own (sensors, selects, numbers), so those tiles are
+  # grey too. Where on and off must differ (a running appliance), set the
+  # tile's own colour on the dashboard (e.g. color: blue).
+
+  # --- UIX: paint only (colours), plus the room title chevron's gap. No sizes,
+  # spacing, shapes, glyphs or labels, so a late UIX render never moves
+  # anything else. ---
+  card-mod-theme: Cupertino Flat
+  uix-theme: Cupertino Flat
+  card-mod-card-yaml: |
+    # Room title chevron: HA's 18px icon, in tertiary grey (HA: the title
+    # colour), 11px after the text as in Apple Home. HA leaves ~17px (measured:
+    # its gap plus the glyph's 6.4px left bearing at 18px), so it's pulled 6px
+    # closer. Nothing follows it on the line, so nothing else moves.
+    .: |
+      :host(hui-heading-card) ha-icon-next {
+        margin-inline-start: -6px;
+        color: var(--disabled-text-color);
+      }
+    # Thermostat dial (thermostat cards): the grey track, as the sliders (HA:
+    # disabled-color at 30%). HA sets it on the dial itself, so no theme variable
+    # reaches it. Size, shape and the low/high colours stay HA's.
+    ha-state-control-climate-temperature$: |
+      ha-control-circular-slider {
+        --control-circular-slider-background: var(--cupertino-toggle-track-color) !important;
+        --control-circular-slider-background-opacity: 1 !important;
+      }
+    # Tile toggles are left as HA draws them: restyling them flashed strongly
+    # (HA's tinted track turning grey) and the off thumb sat flush with the card.
+    # Entities card header toggles are HA's too (38x20, as the row switches):
+    # all switches keep HA's own shapes and sizes.
+    hui-card-features$:
+      hui-card-feature$:
+        # Slider features: the same grey track. The fill keeps HA's shape.
+        hui-light-brightness-card-feature$: &tile-slider
+          ha-control-slider$: |
+            .slider .slider-track-background {
+              background: var(--cupertino-toggle-track-color) !important;
+              opacity: 1 !important;
+            }
+        hui-fan-speed-card-feature$: *tile-slider
+        hui-cover-position-card-feature$: *tile-slider
+        # HVAC modes: grey track; Off filled white or grey with a dark icon. The
+        # dropdown style of the same feature gets the grey too.
+        hui-climate-hvac-modes-card-feature$:
+          .: |
+            ha-control-select {
+              --control-select-background: var(--cupertino-toggle-track-color) !important;
+              --control-select-background-opacity: 1 !important;
+            }
+            ha-control-select-menu {
+              --control-select-menu-background-color: var(--cupertino-toggle-track-color) !important;
+              --control-select-menu-background-opacity: 1 !important;
+            }
+          ha-control-select$: |
+            #option-off.selected {
+              color: var(--primary-text-color) !important;
+            }
+            #option-off.selected::before {
+              background-color: var(--cupertino-toggle-thumb-off-color) !important;
+            }
+          # HA paints a dropdown's background as a layer over its label (fine at
+          # HA's 20%); solid, it hid the label. The layer goes behind the content
+          # (stacking only, no size).
+          ha-control-select-menu$: &menu-under |
+            .select-anchor::before {
+              z-index: -1;
+            }
+        # Dropdown features (fan modes on the thermostat cards, presets, swing,
+        # light effects, select options): the same grey (HA: disabled-color at
+        # 20%), behind the label as above. Size, corners and text stay HA's.
+        hui-climate-fan-modes-card-feature$: &tile-dropdown
+          .: |
+            ha-control-select-menu {
+              --control-select-menu-background-color: var(--cupertino-toggle-track-color) !important;
+              --control-select-menu-background-opacity: 1 !important;
+            }
+          ha-control-select-menu$: *menu-under
+        hui-climate-preset-modes-card-feature$: *tile-dropdown
+        hui-climate-swing-modes-card-feature$: *tile-dropdown
+        hui-climate-swing-horizontal-modes-card-feature$: *tile-dropdown
+        hui-fan-preset-modes-card-feature$: *tile-dropdown
+        hui-light-effect-card-feature$: *tile-dropdown
+        hui-select-options-card-feature$: *tile-dropdown
+  # Badges: label in primary, value in secondary grey when there's a label.
+  # Sizes, padding and weights stay HA's.
+  card-mod-badge-yaml: |
+    ha-badge$: |
+      .label {
+        color: var(--primary-text-color) !important;
+      }
+      .info:has(.label) .content {
+        color: var(--secondary-text-color) !important;
+      }
+
+  modes:
+    light:
+    # iOS systemGroupedBackground / secondarySystemGroupedBackground
+      lovelace-background: '#F2F2F7'
+      primary-background-color: '#F2F2F7'
+      ha-card-background: '#FFFFFF'
+      card-background-color: '#FFFFFF'
+
+      app-header-background-color: 'rgba(242, 242, 247, 0.72)'
+      app-header-text-color: '#1D1D1F'
+      bar-box-shadow: '0 0.5px 0 rgba(0, 0, 0, 0.12)'
+
+      primary-text-color: '#1D1D1F'
+      secondary-text-color: '#6E6E73'
+      disabled-text-color: '#AEAEB2'
+      divider-color: 'rgba(60, 60, 67, 0.12)'
+    # iOS 26 switch tracks, measured from an iPhone screenshot
+      cupertino-switch-on-color: '#65C466'
+      cupertino-switch-off-color: '#C5C5C7'
+    # Tile controls: track (systemGray6, as Apple's power control) and the
+    # Off fill
+      cupertino-toggle-track-color: '#F2F2F7'
+      cupertino-toggle-thumb-off-color: '#FFFFFF'
+
+      primary-color: '#007AFF'
+      accent-color: '#007AFF'
+      success-color: '#34C759'
+      warning-color: '#FF9500'
+      error-color: '#FF3B30'
+      info-color: '#007AFF'
+
+    # HA's named colours (badge and tile "color:" options, default state
+    # colours, battery levels) as Apple system colours. Teal is Apple's mint
+    # so it stays distinct from cyan; amber is Apple's yellow, as Home's lights.
+    # (grey is systemGray, set once above for both modes.)
+      red-color: '#FF3B30'
+      pink-color: '#FF2D55'
+      purple-color: '#AF52DE'
+      indigo-color: '#5856D6'
+      blue-color: '#007AFF'
+      light-blue-color: '#32ADE6'
+      cyan-color: '#32ADE6'
+      teal-color: '#00C7BE'
+      green-color: '#34C759'
+      yellow-color: '#FFCC00'
+      amber-color: '#FFCC00'
+      orange-color: '#FF9500'
+      brown-color: '#A2845E'
+
+      state-light-active-color: '#FFCC00'
+      state-switch-active-color: '#FFCC00'
+      state-fan-active-color: '#30B0C7'
+      state-climate-cool-color: '#007AFF'
+      state-climate-heat-color: '#FF9500'
+      state-climate-heat_cool-color: '#AF52DE'
+      state-climate-dry-color: '#30B0C7'
+      state-climate-fan_only-color: '#30B0C7'
+      state-cover-active-color: '#5856D6'
+    # Media in blue, as HA's media cards (which fill with primary-color when
+    # there's no artwork).
+      state-media_player-active-color: '#007AFF'
+      state-scene-active-color: '#FF9500'
+
+    dark:
+    # iOS dark systemGroupedBackground / secondarySystemGroupedBackground
+      lovelace-background: '#000000'
+      primary-background-color: '#000000'
+      ha-card-background: '#1C1C1E'
+      card-background-color: '#1C1C1E'
+
+      app-header-background-color: 'rgba(0, 0, 0, 0.72)'
+      app-header-text-color: '#F5F5F7'
+      bar-box-shadow: '0 0.5px 0 rgba(255, 255, 255, 0.15)'
+
+      primary-text-color: '#F5F5F7'
+      secondary-text-color: '#98989D'
+      disabled-text-color: '#636366'
+      divider-color: 'rgba(84, 84, 88, 0.6)'
+    # iOS 26 switch tracks, measured from an iPhone screenshot
+      cupertino-switch-on-color: '#67CD67'
+      cupertino-switch-off-color: '#656469'
+    # Tile controls: track (systemGray5; Gray6 would match the card) and the
+    # Off fill (systemGray3)
+      cupertino-toggle-track-color: '#2C2C2E'
+      cupertino-toggle-thumb-off-color: '#48484A'
+
+      primary-color: '#0A84FF'
+      accent-color: '#0A84FF'
+      success-color: '#30D158'
+      warning-color: '#FF9F0A'
+      error-color: '#FF453A'
+      info-color: '#0A84FF'
+
+    # HA's named colours as Apple's dark system colours (see light mode).
+      red-color: '#FF453A'
+      pink-color: '#FF375F'
+      purple-color: '#BF5AF2'
+      indigo-color: '#5E5CE6'
+      blue-color: '#0A84FF'
+      light-blue-color: '#64D2FF'
+      cyan-color: '#64D2FF'
+      teal-color: '#63E6E2'
+      green-color: '#30D158'
+      yellow-color: '#FFD60A'
+      amber-color: '#FFD60A'
+      orange-color: '#FF9F0A'
+      brown-color: '#AC8E68'
+
+      state-light-active-color: '#FFD60A'
+      state-switch-active-color: '#FFD60A'
+      state-fan-active-color: '#40C8E0'
+      state-climate-cool-color: '#0A84FF'
+      state-climate-heat-color: '#FF9F0A'
+      state-climate-heat_cool-color: '#BF5AF2'
+      state-climate-dry-color: '#40C8E0'
+      state-climate-fan_only-color: '#40C8E0'
+      state-cover-active-color: '#5E5CE6'
+    # Media in blue (see light mode).
+      state-media_player-active-color: '#0A84FF'
+      state-scene-active-color: '#FF9F0A'
+
+  # --- HA palette ramps, retuned to Apple system colours ---
+  # Newer HA controls (buttons, links, banners, fields, the Profile page) don't
+  # read primary-color or error-color: they pick steps from these 05-95 ramps
+  # (light mode mostly 40/50 for text and fills, 90/95 for soft fills; dark mode
+  # 60/70 for text, 40 for solid fills, 05-20 for soft fills). The ramps are
+  # shared by both modes, so the text steps carry each mode's Apple colour.
+  ha-color-primary-05: '#001B3D'
+  ha-color-primary-10: '#002A5C'
+  ha-color-primary-20: '#003D85'
+  ha-color-primary-30: '#0062CC'
+  ha-color-primary-40: '#007AFF'
+  ha-color-primary-50: '#0A84FF'
+  ha-color-primary-60: '#0A84FF'
+  ha-color-primary-70: '#0A84FF'
+  ha-color-primary-80: '#99C7FF'
+  ha-color-primary-90: '#D1E6FF'
+  ha-color-primary-95: '#EBF4FF'
+  ha-color-red-05: '#2E0805'
+  ha-color-red-10: '#4A0D09'
+  ha-color-red-20: '#70140E'
+  ha-color-red-30: '#D70015'
+  ha-color-red-40: '#FF3B30'
+  ha-color-red-50: '#FF3B30'
+  ha-color-red-60: '#FF453A'
+  ha-color-red-70: '#FF453A'
+  ha-color-red-80: '#FFB4AF'
+  ha-color-red-90: '#FFDAD7'
+  ha-color-red-95: '#FFEFEE'
+  ha-color-orange-05: '#2E1A00'
+  ha-color-orange-10: '#4A2900'
+  ha-color-orange-20: '#703E00'
+  ha-color-orange-30: '#C93400'
+  ha-color-orange-40: '#FF9500'
+  ha-color-orange-50: '#FF9500'
+  ha-color-orange-60: '#FF9F0A'
+  ha-color-orange-70: '#FF9F0A'
+  ha-color-orange-80: '#FFD08A'
+  ha-color-orange-90: '#FFE8C7'
+  ha-color-orange-95: '#FFF5E6'
+  ha-color-green-05: '#04200C'
+  ha-color-green-10: '#073314'
+  ha-color-green-20: '#0C4D1F'
+  ha-color-green-30: '#248A3D'
+  ha-color-green-40: '#34C759'
+  ha-color-green-50: '#34C759'
+  ha-color-green-60: '#30D158'
+  ha-color-green-70: '#30D158'
+  ha-color-green-80: '#A3E9B4'
+  ha-color-green-90: '#D1F4DA'
+  ha-color-green-95: '#EBFAEE'
+  # Neutral ramp as iOS's system greys (systemGray6 light ... systemGray6 dark).
+  # Text steps differ by mode in iOS, so HA's text tokens point at this theme's
+  # own per-mode text colours instead of a shared ramp step.
+  ha-color-neutral-05: '#1C1C1E'
+  ha-color-neutral-10: '#2C2C2E'
+  ha-color-neutral-20: '#3A3A3C'
+  ha-color-neutral-30: '#48484A'
+  ha-color-neutral-40: '#636366'
+  ha-color-neutral-50: '#8E8E93'
+  ha-color-neutral-60: '#AEAEB2'
+  ha-color-neutral-70: '#C7C7CC'
+  ha-color-neutral-80: '#D1D1D6'
+  ha-color-neutral-90: '#E5E5EA'
+  ha-color-neutral-95: '#F2F2F7'
+  ha-color-text-primary: var(--primary-text-color)
+  ha-color-text-secondary: var(--secondary-text-color)
+  ha-color-text-disabled: var(--disabled-text-color)
+
+  # --- User avatars, as Apple's monogram: a circle, systemGray, white initials ---
+  # HA draws the initials placeholder in light-primary-color with
+  # text-light-primary-color, corners from ha-picture-border-radius.
+  light-primary-color: '#8E8E93'
+  text-light-primary-color: '#FFFFFF'
+  ha-picture-border-radius: 50%
+  # Initials centred in the circle (sidebar and Profile, not the dashboard).
+  uix-sidebar-yaml: |
+    ha-user-badge$: |
+      .initials {
+        display: block !important;
+        text-align: center;
+        white-space: nowrap;
+        text-box: trim-both cap alphabetic;
+        padding-block: calc(50% - 0.5cap);
+      }
+  uix-profile-yaml: |-
+    ha-profile-dashboard$:
+      ha-user-badge$: |
+        .initials {
+          display: block !important;
+          text-align: center;
+          white-space: nowrap;
+          text-box: trim-both cap alphabetic;
+          padding-block: calc(50% - 0.5cap);
+        }
+
+  # --- Popups: colours only. Corners, slider fill, labels and font sizes stay
+  # HA's, so the controls don't jump as the popup opens. ---
+  uix-more-info-yaml: |
+    # The time under the state in secondary grey (HA: primary).
+    "ha-more-info-info $$ ha-more-info-state-header $": |
+      .last-changed {
+        color: var(--secondary-text-color);
+      }
+    # Brightness, fan speed, cover position and alarm modes: the grey track
+    # (HA: a 20% tint of the state colour).
+    "ha-more-info-info $$ ha-state-control-light-brightness $": &popup-slider
+      .: |
+        ha-control-select {
+          --control-select-background: var(--cupertino-toggle-track-color) !important;
+          --control-select-background-opacity: 1 !important;
+        }
+      ha-control-slider$: |
+        .slider .slider-track-background {
+          background: var(--cupertino-toggle-track-color) !important;
+          opacity: 1 !important;
+        }
+    "ha-more-info-info $$ ha-state-control-fan-speed $": *popup-slider
+    "ha-more-info-info $$ ha-state-control-cover-position $": *popup-slider
+    "ha-more-info-info $$ ha-state-control-alarm_control_panel-modes $": *popup-slider
+    # Thermostat dial in the climate popup: the grey track, as on the cards.
+    "ha-more-info-info $$ ha-state-control-climate-temperature $": |
+      ha-control-circular-slider {
+        --control-circular-slider-background: var(--cupertino-toggle-track-color) !important;
+        --control-circular-slider-background-opacity: 1 !important;
+      }
+    # Popup dropdowns (climate mode, fan mode, presets, swing; fan presets;
+    # light effects): the same grey (HA: disabled-color at 20%), with the
+    # background layer behind the label (HA paints it on top; solid, it hid it).
+    "ha-more-info-info $$ more-info-climate $": &popup-dropdown
+      .: |
+        ha-control-select-menu {
+          --control-select-menu-background-color: var(--cupertino-toggle-track-color) !important;
+          --control-select-menu-background-opacity: 1 !important;
+        }
+      ha-control-select-menu$: |
+        .select-anchor::before {
+          z-index: -1;
+        }
+    "ha-more-info-info $$ more-info-fan $": *popup-dropdown
+    "ha-more-info-info $$ more-info-light $": *popup-dropdown
+    # Popup power toggle left as HA draws it, as the tile toggles.
